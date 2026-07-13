@@ -17,24 +17,25 @@ const app = express();
 app.set("trust proxy", 1); // needed for correct req.ip behind a reverse proxy
 
 app.use(helmet());
-
-const allowedOrigins = ["http://localhost:5173", process.env.CLIENT_URL];
-
 app.use(
   cors({
-    origin(origin, callback) {
-      // Allow Postman, curl, server-to-server requests
+    origin: (origin, callback) => {
+      // No Origin header at all (server-to-server calls, curl, health checks)
+      // — nothing to check against, let it through.
       if (!origin) return callback(null, true);
 
-      if (allowedOrigins.includes(origin)) {
+      const normalized = origin.replace(/\/$/, "");
+      if (env.clientUrls.includes(normalized)) {
         return callback(null, true);
       }
 
-      return callback(new Error(`Origin ${origin} not allowed by CORS`));
+      logger.warn(
+        `CORS rejected origin "${origin}". Allowed: [${env.clientUrls.join(", ")}]. ` +
+          "If this is a legitimate deployment, add it to CLIENT_URL (comma-separated).",
+      );
+      return callback(new Error("Not allowed by CORS"));
     },
     credentials: true,
-    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"],
   }),
 );
 app.use(express.json({ limit: "1mb" }));
