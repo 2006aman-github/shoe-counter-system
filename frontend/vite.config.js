@@ -5,7 +5,7 @@ export default defineConfig({
   plugins: [react()],
   base: "/",
   server: {
-    host: "0.0.0.0",
+    host: "localhost",
     port: 5173,
     allowedHosts: ["award-tacking-dude.ngrok-free.dev"],
   },
