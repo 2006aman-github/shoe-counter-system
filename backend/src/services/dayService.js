@@ -55,7 +55,7 @@ async function closeDay(userId) {
   );
 
   await ActiveClaim.deleteMany({ day: day._id });
-  await Bag.updateMany();
+  await Bag.deleteMany({ day: day._id });
   day.status = DAY_STATUS.CLOSED;
   day.closedBy = userId;
   day.closedAt = new Date();
