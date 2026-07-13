@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-sand text-ink font-body antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-display;
+  }
+  /* Visible keyboard focus everywhere — important for accessibility and for
+     staff who may navigate with a barcode-scanner-as-keyboard device. */
+  :focus-visible {
+    outline: 3px solid theme('colors.marigold.500');
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Big, unmissable tap targets per the "staff may not be tech experienced"
+     design brief: min 64px tall, generous label size. */
+  .btn-primary {
+    @apply w-full min-h-[64px] rounded-2xl bg-maroon-500 text-white text-xl font-semibold
+           shadow-card active:bg-maroon-600 disabled:opacity-40 disabled:pointer-events-none
+           transition-colors flex items-center justify-center gap-2 px-6;
+  }
+  .btn-secondary {
+    @apply w-full min-h-[64px] rounded-2xl bg-white text-maroon-600 text-xl font-semibold
+           border-2 border-maroon-500 active:bg-maroon-50 disabled:opacity-40
+           disabled:pointer-events-none transition-colors flex items-center justify-center gap-2 px-6;
+  }
+  .btn-danger {
+    @apply w-full min-h-[64px] rounded-2xl bg-white text-red-700 text-xl font-semibold
+           border-2 border-red-600 active:bg-red-50 disabled:opacity-40
+           disabled:pointer-events-none transition-colors flex items-center justify-center gap-2 px-6;
+  }
+  .card {
+    @apply bg-white rounded-3xl shadow-card p-6;
+  }
+  .input-field {
+    @apply w-full min-h-[64px] rounded-2xl border-2 border-maroon-100 bg-white px-5 text-2xl
+           text-ink placeholder:text-ink/30 focus:border-maroon-500 outline-none;
+  }
+  .label-lg {
+    @apply text-lg font-semibold text-ink/70;
+  }
+}
